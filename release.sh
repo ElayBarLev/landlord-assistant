@@ -35,7 +35,7 @@ print(v)
 P
 )
 git add -A
-git commit -qm "$msg (v$v)"
+git commit -q --allow-empty -m "$msg (v$v)"  # empty when the version was already set by hand
 git tag "v$v"
 git push -q --atomic origin main "v$v"
 echo "Published v$v"
