@@ -143,8 +143,11 @@ class Originals:
     def call(self, name, arguments):
         if name not in {tool["name"] for tool in TOOLS}:
             raise Refused(f"Unknown tool {name}")
-        result = getattr(self, name)(**{k: v for k, v in (arguments or {}).items()
-                                        if k in TOOLS[[t["name"] for t in TOOLS].index(name)]["inputSchema"]["properties"]})
+        schema = next(tool["inputSchema"] for tool in TOOLS if tool["name"] == name)
+        given = {k: v for k, v in (arguments or {}).items() if k in schema["properties"]}
+        if missing := [k for k in schema["required"] if k not in given]:
+            raise Refused(f"Missing argument: {', '.join(missing)}. Arguments: {', '.join(schema['properties'])}.")
+        result = getattr(self, name)(**given)
         return result if isinstance(result, list) else [{"type": "text", "text": result}]
 
 

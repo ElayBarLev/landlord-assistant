@@ -223,6 +223,7 @@ class Originals(unittest.TestCase):
         failed, content = self.tool("list_folder", path=str(self.docs / "Biens/Rue A"))
         self.assertIn("bail Martin.txt", content[0]["text"]); self.assertNotIn("passeport", content[0]["text"])
         self.assertTrue(self.tool("write_file", path=str(lease), content="x")[0])
+        failed, content = self.tool("find_originals", query="martin"); self.assertTrue(failed); self.assertIn("words", content[0]["text"])
         self.assertIn("error", self.rpc("server/discover"))
         self.assertEqual(before, snapshot(self.docs))
 
