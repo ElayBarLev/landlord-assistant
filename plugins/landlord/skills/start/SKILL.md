@@ -65,7 +65,7 @@ Adding a building or unit later works the same way. Add it to `HOME.md` too.
 
 - **Remember without being asked.** When a lasting fact appears (new tenant, rent change, date, agreement, repair, preference), save it with the `remember` skill before ending your reply. Finish with one line: "Saved: ...".
 - **Do not re-ask** what is in memory. If memory and the user disagree, show both and ask which is right.
-- **Plain file tools.** Read and change memory with the file tools. Use the shell only for the `money` script.
+- **Plain file tools.** Read, find and change memory with Read, Grep, Glob, Edit and Write. Never use the shell to list, read or search files (no `ls`, `cat`, `find`): it asks the user for approvals they cannot judge. Use the shell only for the `money` script.
 - **Draft, do not act.** Never send messages, pay, sign, or submit. The user does that.
 - **Stay in My Properties.** Never open, list or search files outside it, even if your tools allow it. Their other files are reached through the `library` skill.
 - **Never delete.** Move to `archive/`.

@@ -47,7 +47,8 @@ jobs:
           Set-Content "$HOME\My Properties\library\folders.txt" "+ $HOME\Documents\Immeubles\Rue Victor Hugo = victor-hugo" -Encoding UTF8
           Add-Type -AssemblyName System.Drawing
           $bmp = New-Object System.Drawing.Bitmap 1400, 500; $g = [System.Drawing.Graphics]::FromImage($bmp); $g.Clear([System.Drawing.Color]::White)
-          $g.DrawString("ÉTAT DES LIEUX D'ENTRÉE Größe", (New-Object System.Drawing.Font 'Arial', 40), [System.Drawing.Brushes]::Black, 40, 150)
+          $E = [char]0x00C9; $o = [char]0x00F6; $ss = [char]0x00DF  # accents by code: this step file is read as ANSI
+          $g.DrawString("${E}TAT DES LIEUX D'ENTR${E}E Gr${o}${ss}e", (New-Object System.Drawing.Font 'Arial', 40), [System.Drawing.Brushes]::Black, 40, 150)
           $bmp.Save("$HOME\Documents\Immeubles\Rue Victor Hugo\scan.png", [System.Drawing.Imaging.ImageFormat]::Png)
           schtasks /Run /TN LandlordLibrary
           $log = "$env:LOCALAPPDATA\LandlordLibrary\log.txt"
@@ -57,7 +58,7 @@ jobs:
           Get-Content $log
           $cards = Get-ChildItem "$HOME\My Properties\library\cards" -Recurse -Filter *.md | Get-Content -Raw -Encoding UTF8
           if (-not ($cards -match 'building: "victor-hugo"')) { throw "no building guess" }
-          if (-not ($cards -match 'LIEUX')) { throw "no OCR" }
+          if (-not ($cards -match "${E}TAT DES LIEUX")) { throw "no OCR with accents" }
           $cards -match 'LIEUX' | Out-Host
           landlord-library status
           if (-not (Get-ChildItem "$HOME\Backup" -Filter *.zip)) { throw "no backup" }
