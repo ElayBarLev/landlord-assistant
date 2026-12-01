@@ -50,8 +50,11 @@ jobs:
           $g.DrawString("ÉTAT DES LIEUX D'ENTRÉE Größe", (New-Object System.Drawing.Font 'Arial', 40), [System.Drawing.Brushes]::Black, 40, 150)
           $bmp.Save("$HOME\Documents\Immeubles\Rue Victor Hugo\scan.png", [System.Drawing.Imaging.ImageFormat]::Png)
           schtasks /Run /TN LandlordLibrary
-          for ($i = 0; $i -lt 60 -and -not (Select-String -Path "$env:LOCALAPPDATA\LandlordLibrary\log.txt" -Pattern 'in library' -Quiet -ErrorAction SilentlyContinue); $i++) { Start-Sleep 5 }
-          Get-Content "$env:LOCALAPPDATA\LandlordLibrary\log.txt"
+          $log = "$env:LOCALAPPDATA\LandlordLibrary\log.txt"
+          for ($i = 0; $i -lt 60; $i++) { if ((Test-Path $log) -and (Select-String -Path $log -Pattern 'in library' -Quiet)) { break }; Start-Sleep 5 }
+          Get-ScheduledTaskInfo -TaskName LandlordLibrary | Format-List LastRunTime, LastTaskResult | Out-Host
+          if (-not (Test-Path $log)) { throw "the scheduled task did not run" }
+          Get-Content $log
           $cards = Get-ChildItem "$HOME\My Properties\library\cards" -Recurse -Filter *.md | Get-Content -Raw -Encoding UTF8
           if (-not ($cards -match 'building: "victor-hugo"')) { throw "no building guess" }
           if (-not ($cards -match 'LIEUX')) { throw "no OCR" }
