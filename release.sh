@@ -14,14 +14,24 @@ python3 tests/test_ledger.py
 .venv/bin/python tests/test_library.py
 m=plugins/landlord/.claude-plugin/plugin.json
 v=$(python3 - "$m" <<'P'
-import json, subprocess, sys
+import json, re, subprocess, sys
 p = sys.argv[1]; d = json.load(open(p))
 # Count from the highest published version, so undoing a change still moves forward.
+# A version set by hand in plugin.json above every tag (for example 1.2.0) is used as it is.
 tags = subprocess.run(["git", "tag", "-l", "v*"], capture_output=True, text=True, check=True).stdout.split()
-a, b, c = max([tuple(map(int, v.lstrip("v").split("."))) for v in [d["version"], *tags]])
-d["version"] = f"{a}.{b}.{c + 1}"
+top = max([tuple(map(int, t.lstrip("v").split("."))) for t in tags] or [(0, 0, 0)])
+here = tuple(map(int, d["version"].split(".")))
+a, b, c = here if here > top else (top[0], top[1], top[2] + 1)
+d["version"] = v = f"{a}.{b}.{c}"
 open(p, "w").write(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
-print(d["version"])
+# The library program and the setup script carry the same version, so the setup installs this exact release.
+for path, pattern, value in [("librarian/pyproject.toml", r'(?m)^version = "[^"]*"', f'version = "{v}"'),
+                             ("setup/install.ps1", r"\$Version = '[^']*'", f"$Version = 'v{v}'")]:
+    text = open(path, encoding="utf-8").read()
+    new, n = re.subn(pattern, lambda _: value, text, count=1)
+    assert n == 1, path
+    open(path, "w", encoding="utf-8").write(new)
+print(v)
 P
 )
 git add -A

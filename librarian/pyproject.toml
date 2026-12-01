@@ -1,9 +1,9 @@
 [project]
 name = "landlord-library"
-version = "1.0.0"
+version = "1.1.0"
 description = "Builds a searchable library of old documents without changing them"
 requires-python = ">=3.11"
-dependencies = ["pypdfium2>=4.30,<6", "pillow>=11,<13", "pillow-heif>=0.20,<2"]
+dependencies = ["pypdfium2>=4.30,<6", "pillow>=11,<13", "pillow-heif>=0.20,<2", "xlrd>=2.0.1,<3", "olefile>=0.46,<1"]
 
 [project.scripts]
 landlord-library = "landlord_library.main:main"

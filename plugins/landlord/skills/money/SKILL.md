@@ -1,6 +1,6 @@
 ---
 name: money
-description: Record and report rent, deposits and expenses. Use for "X paid", "who hasn't paid", receipts, bills, repair costs, monthly or yearly totals, income per building, or numbers for an accountant.
+description: Record and report rent, deposits and expenses. Use for "X paid" ("a payé", "qui n'a pas payé", "hat bezahlt"), "who hasn't paid", receipts, bills, repair costs, monthly or yearly totals, income per building, or numbers for an accountant.
 ---
 
 # Money

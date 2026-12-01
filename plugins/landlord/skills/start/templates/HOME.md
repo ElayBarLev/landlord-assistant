@@ -15,3 +15,6 @@ Last review: never
 |---|---|---|---|
 
 ## Lasting rules
+
+## For the helper
+Requests and problems for the family helper. No tenant names or numbers.

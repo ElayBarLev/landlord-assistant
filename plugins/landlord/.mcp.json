@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "originals": {
+      "command": "landlord-library",
+      "args": ["originals"]
+    }
+  }
+}

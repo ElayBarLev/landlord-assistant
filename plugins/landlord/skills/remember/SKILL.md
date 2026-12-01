@@ -1,6 +1,6 @@
 ---
 name: remember
-description: Save a lasting fact to the landlord's folder memory. Use whenever the user says remember, save, note or update, or when a conversation reveals a new tenant, rent, date, agreement, contact, preference or building fact that should be kept.
+description: Save a lasting fact to the landlord's folder memory. Use whenever the user says remember, save, note or update ("souviens-toi", "note que", "merke dir"), or when a conversation reveals a new tenant, rent, date, agreement, contact, preference or building fact that should be kept.
 ---
 
 # Remember
@@ -24,7 +24,7 @@ Steps:
 3. Tenant, rent and lease end also appear in the Units table of `building.md`. Update both together.
 4. When a tenant leaves, move a copy of the unit file to `archive/`, then clear the unit and mark it empty.
 5. Store dates as YYYY-MM-DD. Turn "next Friday" into a date.
-6. Save only what the user said or a document shows. Write `unknown` rather than a guess.
+6. Save only what the user said or a document shows. Write `unknown` rather than a guess. End facts that can change (rent, deposit, lease dates, contacts, insurance) with their source and date: `950 EUR (lease 2023 p.2, as of 2026-12-01)` or `(said by user, 2026-12-01)`. Before giving such a fact for money, a deadline or a letter, check that its source is still the latest.
 7. Re-read the changed lines to confirm they were saved. If saving failed, say so plainly.
 
 Limits: `HOME.md` 80 lines, `building.md` 60, unit file 60. When one gets longer, move old detail to the log or `archive/`, never drop it.

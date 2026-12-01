@@ -15,4 +15,4 @@ Return at most 25 lines:
 - Deed, purchase, loan, renovation, permit: what, parties, amount, date, what it changed.
 - Other: main points, deadlines, what the reader must do.
 
-Give the page or clause for every fact. Copy numbers and dates exactly. Write "not found" for what is missing and "unclear" for what cannot be read. Never guess. Leave out ID, bank and card numbers. If the file is a scan you cannot read, say so.
+Give the page or clause for every fact. Copy numbers and dates exactly. Write "not found" for what is missing and "unclear" for what cannot be read. Never guess. Leave out ID, bank and card numbers. If the file is a scan you cannot read, say so. Answer in the language of the task.

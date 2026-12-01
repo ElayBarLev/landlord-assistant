@@ -1,6 +1,6 @@
 ---
 name: repairs
-description: Track repairs and file documents. Use when something is broken, for contractor quotes or visits, repair status, or when the user adds a lease, contract, invoice, inspection report or photo, or mentions the inbox.
+description: Track repairs and file documents. Use when something is broken ("fuite", "panne", "chaudière", "kaputt"), for contractor quotes or visits, repair status, or when the user adds a lease, contract, invoice, inspection report or photo, or mentions the inbox.
 ---
 
 # Repairs
